@@ -1,5 +1,7 @@
 package gamifier;
 
+import java.io.BufferedWriter;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -10,12 +12,14 @@ import java.nio.charset.StandardCharsets;
 /**
  * AI Service for getting savings advice from FreeLLMAPI (OpenAI-compatible endpoint).
  * Uses Java's built-in HttpClient (JDK 11+).
+ * Logs all conversations to ai_chats.txt
  */
 public class AIService {
     // FreeLLMAPI configuration - easily changeable
     private static final String API_BASE_URL = "http://127.0.0.1:31415/v1";
     private static final String API_KEY = "freellmapi-01285609308905d8776ad2370c224945908dbdd54541eda6";
     private static final String MODEL = "auto";
+    private static final String LOG_FILE = "ai_chats.txt";
     
     private static final String CHAT_COMPLETIONS_URL = API_BASE_URL + "/chat/completions";
     
@@ -27,13 +31,15 @@ public class AIService {
 
     /**
      * Get AI savings advice for a specific goal.
+     * Logs all conversations to ai_chats.txt
      * 
+     * @param username the username of the user asking for advice
      * @param goalName the name of the goal
      * @param target the target amount
      * @param current the current amount saved
      * @return AI advice as a String
      */
-    public String getSavingsAdvice(String goalName, double target, double current) {
+    public String getSavingsAdvice(String username, String goalName, double target, double current) {
         try {
             String prompt = buildPrompt(goalName, target, current);
             String jsonPayload = buildJsonPayload(prompt);
@@ -47,13 +53,56 @@ public class AIService {
 
             HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
             
+            String aiResponse;
             if (response.statusCode() == 200) {
-                return extractTextFromResponse(response.body());
+                aiResponse = extractTextFromResponse(response.body());
             } else {
-                return "Error: API returned status " + response.statusCode() + " - " + response.body();
+                aiResponse = "Error: API returned status " + response.statusCode() + " - " + response.body();
             }
+            
+            // Log the conversation to file with username
+            logConversation(username, goalName, target, current, aiResponse);
+            
+            return aiResponse;
         } catch (IOException | InterruptedException e) {
-            return "Error connecting to AI service: " + e.getMessage();
+            String errorMsg = "Error connecting to AI service: " + e.getMessage();
+            // Still attempt to log the error
+            logConversation(username, goalName, target, current, errorMsg);
+            return errorMsg;
+        }
+    }
+
+    /**
+     * Overloaded method for backward compatibility if called without username.
+     */
+    public String getSavingsAdvice(String goalName, double target, double current) {
+        return getSavingsAdvice("User", goalName, target, current);
+    }
+
+    /**
+     * Log user query and AI response to ai_chats.txt
+     * Uses append mode to preserve previous logs.
+     */
+    private void logConversation(String username, String goalName, double target, double current, String aiResponse) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(LOG_FILE, true))) {
+            // Build user log string
+            String userLog = "Goal: " + goalName + ", Target: $" + target + ", Current: $" + current;
+            
+            // Write Username entry with quotes instead of "User"
+            writer.write(username + " - \"" + userLog + "\"");
+            writer.newLine();
+            
+            // Write AI entry with quotes
+            writer.write("AI - \"" + aiResponse + "\"");
+            writer.newLine();
+            
+            // Write blank line between entries
+            writer.newLine();
+            
+            writer.flush();
+        } catch (IOException e) {
+            System.err.println("Failed to write to log file: " + e.getMessage());
+            // Don't throw - allow the method to continue and return AI response
         }
     }
 
