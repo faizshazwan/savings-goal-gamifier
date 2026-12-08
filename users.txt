@@ -1,0 +1,50 @@
+U001,faiz,12345678,Faiz,14
+U002,arep,87654321,Arif,0
+U003,aina,pass1234,Aina,32
+U004,danial,dan12345,Danial,7
+U005,mei_ling,mei8765,Mei Ling,45
+U006,raj,raj2024,Rajesh,21
+U007,siti_n,siti1234,Siti Nurhaliza,18
+U008,ah_kau,ak998877,Ah Kau,3
+U009,priya,pry5566,Priya,29
+U010,hafiz,hfz1122,Hafiz,11
+U011,wei_ming,wm3344,Wei Ming,50
+U012,nadia,nd7788,Nadia,9
+U013,chen,chen9999,Chen Wei,27
+U014,farah,fr4455,Farah,16
+U015,amir,amir2025,Amir,38
+U016,ling_ling,ll6677,Ling Ling,5
+U017,kumar,kumar123,Kumar,22
+U018,zara,zara8888,Zara,41
+U019,iskandar,isk12345,Iskandar,12
+U020,yuki,yuki2024,Yuki,33
+U021,rahman,rmn5566,Rahman,8
+U022,shalini,shl7788,Shalini,19
+U023,jian_hao,jh9900,Jian Hao,44
+U024,amira,amr3344,Amira,6
+U025,thomas,tm112233,Thomas,25
+U026,nurul,nrl4455,Nurul,13
+U027,kevin,kvn6677,Kevin,37
+U028,devi,dvi8899,Devi,2
+U029,faizal,fzl1234,Faizal,48
+U030,xiao_yan,xy5566,Xiao Yan,17
+U031,haris,hrs7788,Haris,30
+U032,melissa,mls9900,Melissa,10
+U033,arun,arn3344,Arun,23
+U034,li_ting,lt1122,Li Ting,39
+U035,zulkifli,zkf4455,Zulkifli,4
+U036,grace,grc6677,Grace,26
+U037,suresh,srs8899,Suresh,15
+U038,ayu,ayu1234,Ayu,42
+U039,bryan,bry5566,Bryan,20
+U040,hana,hna7788,Hana,1
+U041,ivan,ivn9900,Ivan,35
+U042,preeta,prt3344,Preeta,28
+U043,chin_wei,cw1122,Chin Wei,47
+U044,laila,lla4455,Laila,24
+U045,omar,omr6677,Omar,31
+U046,sumi,smi8899,Sumi,36
+U047,ali,ali1234,Ali,43
+U048,michelle,mch5566,Michelle,49
+U049,ganesh,gns7788,Ganesh,34
+U050,seri,sri9900,Seri,40
